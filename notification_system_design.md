@@ -37,3 +37,45 @@ React App (Vite)
   └── utils/
       ├── log.js              → logging middleware (POST to log API)
       └── priority.js         → priority ranking algorithm
+
+---
+
+# Stage 2
+
+## Approach
+A full responsive React application built with Material UI that displays
+all notifications with filtering and pagination, alongside the Priority
+Inbox from Stage 1.
+
+## Features Implemented
+- Two pages: Priority Inbox and All Notifications
+- Navigation bar to switch between pages
+- Filter by notification type (Placement, Result, Event)
+- Pagination using limit and page query parameters
+- New vs already viewed notifications (highlighted with NEW badge)
+- Fully responsive — works on desktop and mobile
+
+## New vs Viewed Notifications
+Notification IDs are stored in localStorage after first load.
+On subsequent loads, any ID not in localStorage is marked as NEW
+and highlighted with a purple border and NEW badge.
+
+## Responsive Design
+- Material UI Container, Card, Chip, ToggleButtonGroup used throughout
+- Layout adapts to mobile screen sizes automatically
+- Tested on desktop and iPhone 12 Pro (Chrome DevTools)
+
+## API Query Parameters Used
+- limit: number of notifications per page
+- page: current page number
+- notification_type: filter by Event, Result, or Placement
+
+## Logging in Stage 2
+Log() is called on:
+- All Notifications page load
+- Every filter change
+- Every page change
+- Fetch success and error
+
+## Demo Video
+[Click here to watch demo](https://drive.google.com/file/d/1pECITZ2kapemX2FR9HXv3Pw046qNDBn2/view?usp=sharing)
